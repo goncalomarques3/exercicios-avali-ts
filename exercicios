@@ -1,0 +1,264 @@
+// 1. Constante com inferência de tipo
+const nomeCompleto = "Gonçalo Marques";
+// TypeScript infere automaticamente: string
+
+// 2. Variável com anotação explícita
+let idadeFutura: number = 30;
+
+// 3. Constante boolean com anotação explícita
+const estudanteTS: boolean = true;
+
+// 4. Tentativa de atribuir um número a nomeCompleto
+nomeCompleto = 42; //  Erro do compilador
+
+
+
+
+// 1. Função com tipo de retorno void
+function logarTempo(mensagem: string): void {
+  console.log(mensagem);
+}
+
+// Exemplo de uso
+logarTempo("Exercício de TypeScript em execução ");
+
+// 2. Variável explicitamente do tipo null
+let valorNulo: null = null;
+
+// 3. Variável explicitamente do tipo undefined
+let naoDefinido: undefined = undefined;
+
+
+
+
+
+
+// 1. Type alias para um tuplo 2D
+type Coordenada2D = [number, number];
+
+// 2. Constante do tipo Coordenada2D
+const pontoInicial: Coordenada2D = [10, 5];
+
+// 3. Tentativa de adicionar um terceiro elemento
+pontoInicial.push("erro"); //  Erro do TypeScript
+
+
+
+
+
+// 1. Array multidimensional de números
+let matrizPontos: number[][] = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
+
+// 2. Aceder à segunda linha, terceira coluna
+const valor: number = matrizPontos[1][2];
+
+// 3. Imprimir na consola
+console.log(valor);
+
+
+
+
+
+// 1. Função que recebe um array de números e retorna a média
+function calcularMedia(valores: number[]): number {
+  let soma = 0;
+
+  for (const valor of valores) {
+    soma += valor;
+  }
+
+  return soma / valores.length;
+}
+
+// 2. Teste da função com 5 números
+const numeros: number[] = [10, 20, 30, 40, 50];
+const media: number = calcularMedia(numeros);
+
+console.log(media);
+
+
+
+
+// Função com parâmetro opcional e valor padrão
+function configurarUtilizador(
+  username: string,
+  tema: string = "claro"
+): string {
+  return `Utilizador: ${username}, Tema: ${tema}`;
+}
+
+// Exemplos de uso
+const utilizador1 = configurarUtilizador("Gonçalo");
+const utilizador2 = configurarUtilizador("Maria", "escuro");
+
+console.log(utilizador1);
+console.log(utilizador2);
+
+
+
+
+
+
+// Função com Union Type
+function mostrarTamanho(item: string | number[]): number {
+  // Type guards para narrowing
+  if (typeof item === "string") {
+    // Aqui o TypeScript sabe que item é string
+    return item.length;
+  }
+
+  if (Array.isArray(item)) {
+    // Aqui o TypeScript sabe que item é number[]
+    return item.length;
+  }
+
+  // Nunca deve acontecer, mas mantém o TypeScript satisfeito
+  return 0;
+}
+
+// Testes da função
+const tamanhoTexto = mostrarTamanho("TypeScript");
+const tamanhoArray = mostrarTamanho([1, 2, 3, 4]);
+
+console.log(tamanhoTexto); // 10
+console.log(tamanhoArray); // 4
+
+
+
+
+
+// 1. Literal Type
+type Acao = "salvar" | "carregar" | "apagar";
+
+// 2. Função que aceita apenas ações válidas
+function executarAcao(acao: Acao): void {
+  console.log(`Ação a executar: ${acao}`);
+}
+
+// 3. Testes
+executarAcao("salvar");
+executarAcao("carregar");
+executarAcao("apagar");
+
+//  Erro do compilador
+// executarAcao("editar");
+
+
+
+
+
+// 1. Interface com função como propriedade
+interface ServicoLog {
+  escrever: (mensagem: string) => void;
+}
+
+// 2. Objeto que implementa a interface
+const consoleLogger: ServicoLog = {
+  escrever: (mensagem: string) => {
+    console.log(mensagem);
+  }
+};
+
+// 3. Teste
+consoleLogger.escrever("Mensagem de log no console!");
+
+
+
+
+
+
+// 1. Type alias para objeto
+type DetalhesContacto = {
+  telefone: string;
+  email: string;
+};
+
+// 2. Objeto que segue o type alias
+const meuContacto: DetalhesContacto = {
+  telefone: "912345678",
+  email: "goncalomarques.16042003@gmail.com"
+};
+
+// 3. Teste (opcional)
+console.log(meuContacto.telefone); // 912345678
+console.log(meuContacto.email);    // goncalomarques.16042003@gmail.com
+
+
+
+
+
+
+// Interface com call signature
+interface Formatador {  
+  (valor: number): string;  
+}  
+
+// Função que implementa a interface
+const formatarEuro: Formatador = (num) => {  
+  // Formata com 2 casas decimais e adiciona o símbolo €
+  return num.toFixed(2) + " €";
+};
+
+// Testes
+console.log(formatarEuro(100));    // "100,00 €"
+console.log(formatarEuro(45.5));   // "45,50 €"
+console.log(formatarEuro(1234.567)); // "1234,57 €"
+
+
+
+
+
+
+// 1. Interface base
+interface ItemBase {
+  id: number;
+}
+
+// 2. Interface que estende ItemBase
+interface Documento extends ItemBase {
+  titulo: string;
+  dataCriacao: string; // ou Date se preferires
+}
+
+// 3. Constante que implementa a interface Documento
+const relatorioMensal: Documento = {
+  id: 1,
+  titulo: "Relatório Mensal de Vendas",
+  dataCriacao: "2026-01-29"
+};
+
+// 4. Teste
+console.log(relatorioMensal.id);         // 1
+console.log(relatorioMensal.titulo);     // "Relatório Mensal de Vendas"
+console.log(relatorioMensal.dataCriacao); // "2026-01-29"
+
+
+
+
+
+
+// 1. Interface para objetos
+interface Pedido {
+  data: string;
+  status: "pendente" | "enviado";
+}
+
+// 2. Type alias para uniões/primitivos
+type IDdoSistema = number | string;
+
+// 3. Exemplo de uso
+const meuPedido: Pedido = {
+  data: "2026-01-29",
+  status: "pendente"
+};
+
+const id1: IDdoSistema = 123;        // válido
+const id2: IDdoSistema = "ABC-456";  // também válido
+
+// 4. Teste
+console.log(meuPedido);
+console.log(id1, id2);
